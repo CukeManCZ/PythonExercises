@@ -35,6 +35,8 @@ def decode_message(message):
     return "".join(output)
 
 
+
+DIRECTIONS_4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]   
 # ---------- 2) + 3) Flood fill: stack / queue ----------
 def flood_fill(grid, start_row, start_column, mode="stack", diagonal=False, animate=False):
     """Fills the connected area of EMPTY cells starting at (start_row, start_column).

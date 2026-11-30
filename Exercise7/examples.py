@@ -8,7 +8,6 @@ print(s.pop())   # "C"  (poslední vložený)
 print(s[-1])     # "B"  (nahlédnutí na vrch bez odebrání)
 print(len(s) == 0)  # test prázdnosti
 
-
 #Queue (fronta)
 from collections import deque
 
