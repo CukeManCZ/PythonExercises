@@ -1,0 +1,52 @@
+# Cvičení 10 – nejkratší cesta v grafu (path.py)
+# Spuštění:  python Exercise9 graf.txt 2 5
+# Výstup:    2 6 9 5
+
+import sys
+
+# 1) Načtení argumentů z příkazové řádky
+filename = sys.argv[1]
+start = int(sys.argv[2])
+end = int(sys.argv[3])
+
+# 2) Načtení grafu ze souboru do slovníku
+#    G[node] = seznam uzlů, kam z něj vede hrana
+G = {}
+with open(filename) as f:
+    for line in f:
+        parts = line.split()
+        if len(parts) != 2:      # přeskočí prázdné řádky
+            continue
+        src = int(parts[0])
+        dst = int(parts[1])
+        if src not in G:
+            G[src] = []
+        G[src].append(dst)
+
+# 3) Prohledávání do šířky (BFS)
+#    BFS jde po "vrstvách" – nejdřív sousedy startu, pak jejich sousedy...
+#    Proto když poprvé narazíme na cíl, je to po nejkratší cestě.
+#    parent[x] = ze kterého uzlu jsme do x přišli (zároveň značí "navštíveno")
+queue = [start]
+parent = {start: None}
+
+while len(queue) > 0:
+    node = queue.pop(0)           # vezmeme první uzel z fronty
+    if node == end:
+        break
+    for neighbor in G.get(node, []):
+        if neighbor not in parent:        # ještě jsme tu nebyli
+            parent[neighbor] = node
+            queue.append(neighbor)
+
+# 4) Složení cesty pozpátku od cíle ke startu
+if end not in parent:
+    print("Cesta neexistuje")
+else:
+    path = []
+    node = end
+    while node is not None:
+        path.append(node)
+        node = parent[node]
+    path.reverse()
+    print(*path)
